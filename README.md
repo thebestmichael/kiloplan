@@ -9,6 +9,13 @@ answers questions about your own training program.
   <img src="docs/screenshots/assistant.png" alt="The program assistant answering a load question from a logged set" width="260">
 </p>
 
+## Demo
+
+[![KiloPlan demo](https://img.youtube.com/vi/UTGVLNEMhI8/maxresdefault.jpg)](https://www.youtube.com/watch?v=UTGVLNEMhI8)
+
+A walkthrough of the calculators, the program assistant and the food diary:
+https://www.youtube.com/watch?v=UTGVLNEMhI8
+
 ## What it does
 
 **Calculators**
@@ -113,27 +120,4 @@ In AWS, give the pipeline its own IAM user with only the policy in `docs/iam-pol
 pipeline needs, and the user, then:
 
 ```bash
-uv sync --group snowflake
-uv run python -m kiloplan.pipeline --target snowflake   # run from the repo root
-```
-
-The Snowflake run loads the files from S3 into `RAW` tables and builds the models in
-`ANALYTICS`. The default run, tests and CI use DuckDB and need no cloud account.
-
-## Development
-
-```bash
-uv run pytest            # tests
-uv run ruff check .      # lint
-uv run ruff format .     # format
-cd frontend && npm run lint && npm run build
-```
-
-## Status
-
-This is a personal project that runs locally. The pipeline also runs on AWS S3 and Snowflake
-(see below); the app itself is not deployed. Not built yet: branded foods and password reset.
-
-## License
-
-MIT
+uv sync --group
